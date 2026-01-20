@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robotics October club</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            border-bottom: 4px solid #667eea;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .tab-btn {
+            padding: 0.8rem 1.5rem;
+            background: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .tab-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .tab-btn.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .session-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #667eea;
+            transition: transform 0.3s ease;
+        }
+
+        .session-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .session-card h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .session-card ol, .session-card ul {
+            margin-left: 1.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .session-card li {
+            margin-bottom: 0.5rem;
+            color: #555;
+        }
+
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .rule-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-top: 4px solid #764ba2;
+            transition: transform 0.3s ease;
+        }
+
+        .rule-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .rule-card h4 {
+            color: #764ba2;
+            margin-bottom: 0.8rem;
+        }
+
+        .rule-card p {
+            color: #666;
+            line-height: 1.5;
+        }
+
+        footer {
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1> Robotics October Club</h1>
+        <p>Master the Fundamentals of Robotics - From Theory to Practice</p>
+    </header>
+
+    <div class="container">
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('sessions')">Sessions</button>
+            <button class="tab-btn" onclick="switchTab('rules')">Rules & Guidelines</button>
+            <button class="tab-btn" onclick="switchTab('overview')">Overview</button>
+        </div>
+
+        <!-- Sessions Tab -->
+        <div id="sessions" class="tab-content active">
+            <div class="session-card">
+                <h3>📌 Session 1: Introduction to Robotics</h3>
+                <ol>
+                    <li>Definition and history of robotics</li>
+                    <li>Classification of robots</li>
+                    <li>Rules of robots</li>
+                    <li>Robot's main components (mechanical and control)</li>
+                </ol>
+            </div>
+
+            <div class="session-card">
+                <h3>📌 Session 2: Mechanical Foundations</h3>
+                <ol>
+                    <li>Revision about mechanical components</li>
+                    <li>Explanation of mechanical parts (motors, actuators, links & joints, wheels)</li>
+                    <li>Mechanisms and kinematics</li>
+                    <li>Basic physical concepts (friction & torque)</li>
+                </ol>
+            </div>
+
+            <div class="session-card">
+                <h3>📌 Session 3: Assessment & SolidWorks Introduction</h3>
+                <ol>
+                    <li>Kahoot quiz on previous concepts</li>
+                    <li>Deep explanation for mechanical components</li>
+                    <li>Introduction to SolidWorks interface</li>
+                </ol>
+            </div>
+
+            <div class="session-card">
+                <h3>📌 Session 4: 2D SolidWorks Design</h3>
+                <ol>
+                    <li>2D features of SolidWorks</li>
+                    <li>Workshop for practical application</li>
+                    <li>Tasks assigned for next session</li>
+                </ol>
+            </div>
+
+            <div class="session-card">
+                <h3>📌 Session 5: 3D SolidWorks Features</h3>
+                <ol>
+                    <li>Learn basic tools for 3D features of SolidWorks</li>
+                    <li>Workshop to apply studied concepts</li>
+                </ol>
+            </div>
+
+            <div class="session-card">
+                <h3>📌 Session 6: 3D & Assembly in SolidWorks</h3>
+                <ol>
+                    <li>Complete 3D features</li>
+                    <li>Start Assembly module</li>
+                    <li>Practical workshop</li>
+                    <li>Tasks assigned for SolidWorks review</li>
+                </ol>
+            </div>
+
+            <div class="session-card">
+                <h3>📌 Session 7: Motor Control Systems</h3>
+                <ol>
+                    <li>Motors (DC motors, servo motors, stepper motors)</li>
+                    <li>Drivers for each motor type (e.g., A4988)</li>
+                    <li>Controlling speed and direction</li>
+                    <li>Workshop on practical applications</li>
+                </ol>
+            </div>
+
+            <div class="session-card">
+                <h3>📌 Session 8: Integration & Fabrication</h3>
+                <ol>
+                    <li>Connect mechanical and control systems</li>
+                    <li>Fabrication techniques and best practices</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Rules Tab -->
+        <div id="rules" class="tab-content">
+            <div class="rules-grid">
+                <div class="rule-card">
+                    <h4>✓ Attendance Tracking</h4>
+                    <p>Every session, attendance will be recorded on our website or data sheet to ensure accountability and engagement.</p>
+                </div>
+
+                <div class="rule-card">
+                    <h4>🏆 Achievement Coins</h4>
+                    <p>Coins are awarded in the fab lab to the best student each session, motivating excellence and participation.</p>
+                </div>
+
+                <div class="rule-card">
+                    <h4>🎁 Monthly Recognition</h4>
+                    <p>At the end of every month, the best student will be selected to receive a special gift as recognition of their outstanding performance.</p>
+                </div>
+
+                <div class="rule-card">
+                    <h4>⚠️ Task Submission Policy</h4>
+                    <p>Students who don't complete the previous session's task without a valid excuse will be removed from the mechanical track.</p>
+                </div>
+
+                <div class="rule-card">
+                    <h4>💬 Debate Sessions</h4>
+                    <p>Every session includes a structured debate between pairs of students. Each team gets ~10 minutes to discuss assigned questions.</p>
+                </div>
+
+                <div class="rule-card">
+                    <h4>❓ Quick Questions</h4>
+                    <p>Quick assessment questions will be asked during presentation slides to gauge understanding and promote active learning.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Overview Tab -->
+        <div id="overview" class="tab-content">
+            <div class="session-card">
+                <h3>📚 Program Overview</h3>
+                <p style="margin-bottom: 1rem;">This comprehensive 8-session robotics training program is designed to take you from fundamental concepts to hands-on practical skills.</p>
+                
+                <h4 style="color: #667eea; margin-top: 1.5rem; margin-bottom: 0.8rem;">Program Structure:</h4>
+                <p style="margin-bottom: 1rem;">
+                    <strong>Weeks 1-3:</strong> Foundation building with theory, mechanical components, and SolidWorks 2D design<br>
+                    <strong>Weeks 4-6:</strong> Advanced CAD skills with 3D modeling and assembly<br>
+                    <strong>Weeks 7-8:</strong> Control systems, motor programming, and fabrication integration
+                </p>
+
+                <h4 style="color: #667eea; margin-bottom: 0.8rem;">Learning Outcomes:</h4>
+                <ul style="margin-left: 1.5rem;">
+                    <li>Master robotics fundamentals and classifications</li>
+                    <li>Design complex mechanical systems using SolidWorks</li>
+                    <li>Control motors and actuators with various drivers</li>
+                    <li>Integrate mechanical and electronic components</li>
+                    <li>Fabricate and assemble robot prototypes</li>
+                </ul>
+
+                <p style="margin-top: 1.5rem; color: #666;">
+                    <strong>Note:</strong> Regular attendance, task completion, and active participation are essential for success. Students are expected to maintain engagement throughout the program.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Mechanical track & Fab Lab</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem;">Empowering the next generation of roboticists</p>
+    </footer>
+
+    <script>
+        function switchTab(tabName) {
+            const contents = document.querySelectorAll('.tab-content');
+            const buttons = document.querySelectorAll('.tab-btn');
+            
+            contents.forEach(content => content.classList.remove('active'));
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
